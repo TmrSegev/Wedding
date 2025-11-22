@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save the Date! 💑</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container { max-width: 800px; width: 100%; text-align: center; }
+    .instruction {
+      background: rgba(255,255,255,0.95);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #d63031;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .instruction.saved { color:#00b894; font-size:28px;}
+    .scene-container {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      min-height: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .scene-image {
+      max-width: 100%;
+      max-height: 500px;
+      border-radius: 15px;
+      display: block;
+    }
+    .bucket-container {
+      margin-top: 30px;
+      transition: all 0.3s ease;
+    }
+    .bucket {
+      font-size: 80px;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.3s ease;
+      user-select: none;
+    }
+    .bucket:hover { transform: scale(1.1) rotate(-5deg);}
+    .bucket:active { transform: scale(0.95) rotate(10deg);}
+    .bucket.pouring { animation: pour 0.8s ease-out;}
+    @keyframes pour {
+      0% { transform: rotate(0deg);}
+      50% { transform: rotate(-45deg) translateY(-20px);}
+      100% { transform: rotate(0deg);}
+    }
+    .hidden { display: none;}
+    .date-reveal {
+      margin-top: 20px;
+      font-size: 48px;
+      font-weight: bold;
+      color: #2d3436;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to   {opacity: 1; transform: translateY(0);}
+    }
+    .water-splash {
+      position: absolute;
+      font-size: 60px;
+      pointer-events: none;
+      animation: splash 1s ease-out forwards;
+    }
+    @keyframes splash {
+      0%   {opacity: 1; transform: scale(0);}
+      50%  {opacity: 1; transform: scale(1.5);}
+      100% {opacity: 0; transform: scale(0.5) translateY(50px);}
+    }
+    .instruction-text { font-size: 18px; margin-top: 10px; color: #555;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="instruction" id="instruction">
+      🔥 OH NO! The date is on FIRE! 🔥
+      <div class="instruction-text">Click the bucket to save it!</div>
+    </div>
+    <div class="scene-container" id="sceneContainer">
+      <img id="sceneImage" class="scene-image" src="fire-scene.png" alt="Restaurant scene">
+    </div>
+    <div class="bucket-container" id="bucketContainer">
+      <div class="bucket" id="bucket">🪣</div>
+    </div>
+    <div class="date-reveal hidden" id="dateReveal">
+      Save the Date:<br>June 9, 2026
+    </div>
+  </div>
+  <script>
+    const fireSceneImage = 'fire-scene.png';
+    const savedSceneImage = 'saved-scene.png';
+    const imagesReady = true; // YOUR IMAGES ARE READY
+
+    let dateSaved = false;
+
+    function pourWater() {
+      if (dateSaved) return;
+      dateSaved = true;
+
+      const bucket = document.getElementById('bucket');
+      const sceneImage = document.getElementById('sceneImage');
+      const instruction = document.getElementById('instruction');
+      const dateReveal = document.getElementById('dateReveal');
+      const bucketContainer = document.getElementById('bucketContainer');
+      const sceneContainer = document.getElementById('sceneContainer');
+      
+      // Animate bucket
+      bucket.classList.add('pouring');
+
+      // Create water splash effect
+      const splash = document.createElement('div');
+      splash.className = 'water-splash';
+      splash.textContent = '💦💦💦';
+      splash.style.left = '50%';
+      splash.style.top = '50%';
+      splash.style.transform = 'translate(-50%, -50%)';
+      sceneContainer.appendChild(splash);
+
+      setTimeout(() => {
+        if (imagesReady) sceneImage.src = savedSceneImage;
+        instruction.classList.add('saved');
+        instruction.innerHTML = '✨ Crisis Averted! ✨<div class="instruction-text">The date is saved!</div>';
+        bucketContainer.classList.add('hidden');
+        dateReveal.classList.remove('hidden');
+        splash.remove();
+      }, 800);
+    }
+
+    // Respond to clicking the bucket or anywhere on the scene
+    document.getElementById('sceneContainer').onclick = pourWater;
+    document.getElementById('bucket').onclick = pourWater;
+  </script>
+</body>
+</html>
